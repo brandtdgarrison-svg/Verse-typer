@@ -14,14 +14,15 @@ Memory mode and words start disappearing as you get better at a verse.
 - Finish message with your total time and mistake count
 - Personal bests (WPM and accuracy) saved for each verse
 
-### Strict mode  
-– With Strict on, you must type every letter correctly to finish. With it off (the default), you can finish with mistakes and your accuracy and WPM still count them.
 
 ### Memory mode
 - Each verse has its own level from 1 to 10
 - Higher levels hide more words, chosen at random each time
 - Your level goes up or down automatically based on your accuracy and speed
 - Reset a single verse's level at any time
+
+### Strict mode  
+- With Strict on, you must type every letter correctly to finish. With it off (the default), you can finish with mistakes and your accuracy and WPM still count them.
 
 ### Review mode (spaced repetition)
 - Tracks when you last practiced each verse
@@ -31,7 +32,7 @@ Memory mode and words start disappearing as you get better at a verse.
 - "Review next" jumps to the most important verse that's due
 
 ### Keyboard shortcuts 
-– Esc restarts the verse, Enter goes to the next verse after you finish (or the next due verse in Review mode), and ← / → switch verses at any time.
+- Esc restarts the verse, Enter goes to the next verse after you finish (or the next due verse in Review mode), and ← / → switch verses at any time.
 
 ### Your verses
 - Pick from built-in verses, or jump to a random one
