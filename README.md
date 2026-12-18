@@ -30,6 +30,9 @@ Memory mode and words start disappearing as you get better at a verse.
 - See how many verses are due today, marked right in the verse menu
 - "Review next" jumps to the most important verse that's due
 
+### Keyboard shortcuts 
+– Esc restarts the verse, Enter goes to the next verse after you finish (or the next due verse in Review mode), and ← / → switch verses at any time.
+
 ### Your verses
 - Pick from built-in verses, or jump to a random one
 - Add your own verses (pasted text is cleaned up automatically)
