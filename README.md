@@ -14,6 +14,9 @@ Memory mode and words start disappearing as you get better at a verse.
 - Finish message with your total time and mistake count
 - Personal bests (WPM and accuracy) saved for each verse
 
+### Strict mode  
+– With Strict on, you must type every letter correctly to finish. With it off (the default), you can finish with mistakes and your accuracy and WPM still count them.
+
 ### Memory mode
 - Each verse has its own level from 1 to 10
 - Higher levels hide more words, chosen at random each time
