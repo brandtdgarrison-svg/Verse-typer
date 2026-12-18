@@ -52,6 +52,7 @@ const reviewButton = document.getElementById("review-button");
 const reviewToggle = document.getElementById("review-toggle");
 const dueLegend = document.getElementById("due-legend");
 const formMessageEl = document.getElementById("form-message");
+const strictButton = document.getElementById("strict-button");
 
 
 
@@ -62,6 +63,7 @@ let charSpans = [];
 let startTime = null;
 let memoryOn = localStorage.getItem("memoryOn") === "true";
 let reviewOn = localStorage.getItem("reviewOn") === "true";
+let strictOn = localStorage.getItem("strictOn") === "true";
 let mistakes = 0;
 let keystrokes = 0;
 let lastLength = 0;
@@ -252,6 +254,9 @@ function updateModeButtons() {
 
     reviewToggle.textContent = reviewOn ? "Review: ON" : "Review: OFF";
     reviewToggle.classList.toggle("active", reviewOn);
+
+    strictButton.textContent = strictOn ? "Strict: ON" : "Strict: OFF";
+    strictButton.classList.toggle("active", strictOn);
 }
 
 
@@ -303,6 +308,15 @@ reviewToggle.addEventListener("click", function () {
     updateModeButtons();
     updateReviewUI();
     updateDropdown();
+    input.focus();
+});
+
+strictButton.addEventListener("click", function () {
+    strictOn = !strictOn;
+    localStorage.setItem("strictOn", strictOn);
+    updateModeButtons();
+    updateDropdown();
+    loadVerse(Number(verseSelect.value));
     input.focus();
 });
 
@@ -557,7 +571,10 @@ input.addEventListener("input", function () {
     const accuracy = ((keystrokes - mistakes) / keystrokes) * 100;
     statsEl.textContent = "Mistakes: " + mistakes + " | Accuracy: " + accuracy.toFixed(1) + "%" + " | WPM: " + Math.round(wpm);
 
-    if (typed === verseText) {
+    const finished = strictOn
+        ? typed === verseText
+        : typed.length === verseText.length;
+    if (finished) {
         const seconds = Math.round((Date.now() - startTime) / 1000);
         const wholeMinutes = Math.floor(seconds / 60);
 
