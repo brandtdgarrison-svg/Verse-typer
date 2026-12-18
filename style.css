@@ -12,6 +12,7 @@
     --stats: #7dd3fc;    
     --review: #f239ff;
     --strict: #47fbd4ec;
+    --shortcuts: #babac4;
 }
 
 body {
@@ -126,6 +127,12 @@ button.active {
     font-family: ui-monospace, Menlo, monospace;
     font-size: 17px;
     margin-top: 16px;
+}
+
+#shortcuts {
+    color: var(--shortcuts);
+    font-size: 15px;
+    margin-top: 8px;
 }
 
 #message {

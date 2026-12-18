@@ -248,6 +248,12 @@ function buildDropdown() {
     }
 }
 
+function goToVerse(index){
+    verseSelect.value = index;
+    loadVerse(index);
+    input.focus();
+}
+
 function updateModeButtons() {
     memoryButton.textContent = memoryOn ? "Memory: ON" : "Memory: OFF";
     memoryButton.classList.toggle("active", memoryOn);
@@ -673,6 +679,41 @@ input.addEventListener("input", function () {
 
     else {
         messageEl.textContent = " ";
+    }
+});
+
+document.addEventListener("keydown", function (event){
+    if (addForm.contains(event.target)){
+        return;
+    }
+
+    if (event.key === "Escape"){
+        restartButton.click();
+    }
+    else if (event.key === "Enter"){
+        event.preventDefault();
+        if (input.disabled){
+            if (reviewOn) {
+                reviewButton.click();
+            }
+            else{
+                const current = Number(verseSelect.value);
+                const next = (current + 1) % verses.length;
+                goToVerse(next);
+            }
+        }
+    }
+    else if (event.key === "ArrowRight"){
+        event.preventDefault();
+        const current = Number(verseSelect.value);
+        const next = (current + 1) % verses.length;
+        goToVerse(next);
+    }
+    else if (event.key === "ArrowLeft"){
+        event.preventDefault();
+        const current = Number(verseSelect.value);
+        const prev = (current - 1 + verses.length) % verses.length;
+        goToVerse(prev);
     }
 });
 
