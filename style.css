@@ -11,6 +11,7 @@
     --wrong-bg: #4a1d1d;
     --stats: #7dd3fc;    
     --review: #f239ff;
+    --strict: #47fbd4ec;
 }
 
 body {
@@ -70,6 +71,18 @@ button.active {
 #review-toggle:hover {
     background-color: var(--review);
     border-color: var(--review);
+    color: var(--bg);
+}
+
+#strict-button.active {
+    background-color: var(--strict);
+    color: var(--bg);
+    border-color: var(--strict);
+}
+
+#strict-button:hover {
+    background-color: var(--strict);
+    border-color: var(--strict);
     color: var(--bg);
 }
 
